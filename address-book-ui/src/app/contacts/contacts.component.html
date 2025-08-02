@@ -1,0 +1,72 @@
+<div class="container">
+  <h2>Address Book</h2>
+
+  <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>First Name</mat-label>
+      <input matInput formControlName="firstName" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Last Name</mat-label>
+      <input matInput formControlName="lastName" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Phone Number</mat-label>
+      <input matInput formControlName="phoneNumber" required />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="contactForm.invalid || isLoading">
+      {{ isLoading ? 'Saving...' : 'Add Contact' }}
+    </button>
+  </form>
+
+  <h3 style="margin-top: 2rem;">Contact List</h3>
+
+  <!-- Clear buttons -->
+  <div class="clear-buttons" style="margin-bottom: 16px;">
+    <button mat-raised-button color="warn" (click)="clearContacts()">
+      Clear Displayed Contacts
+    </button>
+    &nbsp;
+    <button mat-raised-button color="warn" (click)="clearAllContactsFromBackend()">
+      Clear All Contacts from Backend
+    </button>
+  </div>
+
+  <table mat-table [dataSource]="contacts" class="mat-elevation-z2 full-width">
+
+    <!-- First Name -->
+    <ng-container matColumnDef="firstName">
+      <th mat-header-cell *matHeaderCellDef> First Name </th>
+      <td mat-cell *matCellDef="let contact"> {{ contact.firstName }} </td>
+    </ng-container>
+
+    <!-- Last Name -->
+    <ng-container matColumnDef="lastName">
+      <th mat-header-cell *matHeaderCellDef> Last Name </th>
+      <td mat-cell *matCellDef="let contact"> {{ contact.lastName }} </td>
+    </ng-container>
+
+    <!-- Email -->
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef> Email </th>
+      <td mat-cell *matCellDef="let contact"> {{ contact.email }} </td>
+    </ng-container>
+
+    <!-- Phone -->
+    <ng-container matColumnDef="phoneNumber">
+      <th mat-header-cell *matHeaderCellDef> Phone Number </th>
+      <td mat-cell *matCellDef="let contact"> {{ contact.phoneNumber }} </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['firstName', 'lastName', 'email', 'phoneNumber']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['firstName', 'lastName', 'email', 'phoneNumber'];"></tr>
+  </table>
+</div>
